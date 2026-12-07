@@ -186,7 +186,7 @@ function decodeTokenIds(tokenIds) {
 
 async function loadVocab() {
     if (vocab) return;
-    const resp = await fetch('vocab.json?_=' + Date.now());
+    const resp = await fetch('vocab.json');
     vocab = await resp.json();
 }
 
@@ -314,7 +314,7 @@ async function showTrace(entry) {
     traceContent.textContent = 'Loading...';
 
     const seg = entry.segment || 'synthetic.jsonl';
-    const resp = await fetch(`corpus/${entry.problem_id}/${seg}?_=${Date.now()}`);
+    const resp = await fetch(`corpus/${entry.problem_id}/${seg}`);
     const text = await resp.text();
     const segments = text.trim().split('\n').filter(l => l).map(l => JSON.parse(l));
 
@@ -338,7 +338,7 @@ async function showTrace(entry) {
 
 async function init() {
     try {
-        const resp = await fetch('corpus.jsonl?_=' + Date.now());
+        const resp = await fetch('corpus.jsonl');
         const text = await resp.text();
         corpusIndex = text.trim().split('\n').filter(l => l).map(l => JSON.parse(l));
 
